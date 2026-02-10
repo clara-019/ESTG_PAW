@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('../partials/head') %>
+
+  <body>
+    <div class="form-container">
+      <form method="Post" action="/restaurant/<%=restId%>/saveOrder">
+        <h2>Create New Order</h2>
+
+        <h3>Client Info</h3>
+        <div class="form-row">
+          <label>
+            Name:
+            <input type="text" name="clientName" placeholder="Name here" required>
+          </label>
+          <label>
+            Phone Number:
+            <input type="text" name="clientContact" pattern="\d{9}" placeholder="Phone number here" required>
+          </label>
+        </div>
+        <label>
+          Taxpayer Number:
+          <input type="text" name="clientTaxId" pattern="\d{9}" placeholder="Taxpayer here">
+        </label>
+
+        <h3>Menus & Dishes</h3>
+        <% menus.forEach(menu=> { %>
+          <div class="menu-section">
+            <h4>
+              <%= menu.name %>
+            </h4>
+            <% dishes.forEach((dish, i)=> { %>
+              <% if (dish.menuId.equals(menu._id)) { %>
+                <div class="dish-item">
+                  <input type="checkbox" name="dishes[<%= i %>][dishId]" value="<%= dish._id %>">
+                  <span>
+                    <%= dish.name %>
+                  </span>
+                  <select name="dishes[<%= i %>][doseType]">
+                    <option value="individual">Individual - <%= dish.prices.individual %>€</option>
+                    <% if (dish.prices.halfDose !==null) { %>
+                      <option value="halfDose">Meia Dose - <%= dish.prices.halfDose %>€</option>
+                      <% } %>
+                        <% if (dish.prices.oneDose !==null) { %>
+                          <option value="oneDose">Uma Dose - <%= dish.prices.oneDose %>€</option>
+                          <% } %>
+                  </select>
+                  <input type="text" pattern="^[1-9][0-9]*$" name="dishes[<%= i %>][quantity]"
+                    placeholder="quantity" value = "1" required>
+                </div>
+                <% } %>
+                  <% }) %>
+          </div>
+          <% }) %>
+
+            <div class="form-actions">
+              <% if (userType==="adminRestaurant" ) { %>
+                <a href="/restaurant/<%= restId %>" class="btn">Cancel</a>
+                <% } else { %>
+                  <a href="/" class="btn">Cancel</a>
+                  <% } %>
+
+                    <input type="submit" value="Create Order" class="btn">
+            </div>
+      </form>
+    </div>
+
+    <%- include('../partials/scripts') %>
+  </body>
+
+</html>

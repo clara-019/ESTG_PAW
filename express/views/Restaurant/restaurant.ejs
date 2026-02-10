@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head') %>
+  <body>
+    <header><%- include('../partials/nav') %></header>
+
+    <div class="container mt-4">
+      <div class="card mb-4 p-3">
+        <h3 class="mb-3"><%= restaurant.name %></h3>
+        <p><strong>Email:</strong> <%= restaurant.email %></p>
+        <p><strong>Contact:</strong> <%= restaurant.contact %></p>
+        <p><strong>Address:</strong> <%= restaurant.address %></p>
+        <p><strong>Category:</strong> <%= restaurant.category %></p>
+        <p><strong>Description:</strong> <%= restaurant.description %></p>
+        <p>
+          <strong>Validated:</strong> <%= restaurant.validated ? "Yes" : "No" %>
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-warning btn-sm me-2" onclick="window.location.href='/restaurant/editRest/<%= restaurant._id %>'">
+            <i class="fa-solid fa-pen"></i> Edit
+          </button>
+          <button class="btn btn-danger btn-sm me-2" onclick="confirmRemove('/restaurant/removeRest/<%= restaurant._id %>')">
+            <i class="fa-solid fa-trash"></i> Remove
+          </button>
+          <button class="btn btn-success btn-sm me-2" onclick="window.location.href='/restaurant/<%= restaurant._id %>/createMenu'">
+            <i class="fa-solid fa-plus"></i> Create Menu
+          </button>
+          <button class="btn btn-primary btn-sm me-2" onclick="window.location.href='/user/create/<%= restaurant._id %>'">
+            <i class="fa-solid fa-user-plus"></i> Create Worker
+          </button>
+          <button class="btn btn-info btn-sm" onclick="window.location.href='/restaurant/<%= restaurant._id %>/createOrder'">
+            <i class="fa-solid fa-cart-plus"></i> Create Order
+          </button>
+          <a href="/restaurant/<%= restaurant._id %>/orders" class="btn btn-outline-success btn-sm">
+            <i class="fa-solid fa-filter"></i> Filter Orders
+          </a>
+        </div>
+      </div>
+
+      <!-- Menus -->
+      <div class="mb-4">
+        <h4>Menus</h4>
+        <ul>
+          <% menus.forEach((element)=> { %>
+          <li>
+            <p><strong>Name:</strong> <%= element.name %></p>
+            <button class="btn btn-warning btn-sm me-2" onclick="window.location.href='/restaurant/<%= restaurant._id %>/editMenu/<%= element._id %>'">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+            <button class="btn btn-danger btn-sm me-2" onclick="confirmRemove('/restaurant/<%= restaurant._id %>/removeMenu/<%= element._id %>')">
+              <i class="fa-solid fa-trash"></i> Remove
+            </button>
+            <button class="btn btn-info btn-sm" onclick="window.location.href='/restaurant/<%= restaurant._id %>/menu/<%= element._id %>'">
+              <i class="fa-solid fa-eye"></i> View
+            </button>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <!-- Workers -->
+      <div class="mb-4">
+        <h4>Workers</h4>
+        <ul>
+          <% workers.forEach((element)=> { %>
+          <li>
+            <p><strong>Name:</strong> <%= element.name %></p>
+            <button class="btn btn-warning btn-sm me-2" onclick="window.location.href='/user/edit/<%= element._id %>'">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+            <button class="btn btn-danger btn-sm me-2" onclick="confirmRemove('/user/remove/<%= element._id %>')">
+              <i class="fa-solid fa-trash"></i> Remove
+            </button>
+            <button class="btn btn-info btn-sm" onclick="window.location.href='/user/<%= element._id %>'">
+              <i class="fa-solid fa-eye"></i> View
+            </button>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+
+
+     <!-- Orders -->
+<div class="mb-4">
+  <h4>Orders</h4>
+  <div style="display: flex; gap: 30px; height: 400px;">
+    <!-- Not Delivered -->
+    <div style="flex: 1; overflow-y: auto; border-right: 1px solid #ccc; padding-right: 15px;">
+      <h6 class="text-center" style="color:black; position:sticky;top: 0;background: white;z-index:10;padding-bottom:10 px;">Not Delivered</h6>
+      <ul style="list-style:none; padding-left: 0;">
+        <% orders.filter(o => !o.delivered).forEach(element => { %>
+          <li style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+            <p><strong>Client Name:</strong> <%= element.clientName %></p>
+            <p><strong>Date:</strong> <%= element.date ? new Date(element.date).toLocaleString() : "N/A" %></p>
+            <p><strong>Delivered:</strong> No</p>
+            <p><strong>Paid:</strong> <%= element.paid ? "Yes" : "No" %></p>
+
+            <% if (!element.delivered && !element.paid) { %>
+              <button class="btn btn-danger btn-sm me-2" onclick="confirmRemove('/restaurant/<%= restaurant._id %>/removeOrder/<%= element._id %>')">
+                <i class="fa-solid fa-trash"></i> Remove
+              </button>
+              <button class="btn btn-warning btn-sm me-2" onclick="window.location.href='/restaurant/<%= restaurant._id %>/editOrder/<%= element._id %>'">
+                <i class="fa-solid fa-pen"></i> Edit
+              </button>
+            <% } %>
+            <button class="btn btn-success btn-sm me-2" onclick="window.location.href='/restaurant/<%= restaurant._id %>/deliveredOrder/<%= element._id %>'">
+              <i class="fa-solid fa-check"></i> Set as Delivered
+            </button>
+            <button class="btn btn-info btn-sm" onclick="window.location.href='/restaurant/<%= restaurant._id %>/order/<%= element._id %>'">
+              <i class="fa-solid fa-eye"></i> View
+            </button>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <!-- Delivered -->
+    <div style="flex: 1; overflow-y: auto; border-left: 1px solid #ccc; padding-left: 15px;">
+      <h6 class="text-center" style="color:black; position:sticky;top: 0;background: white;z-index:10;padding-bottom:10 px;">Delivered</h6>
+      <ul style="list-style:none; padding-left: 0;">
+        <% orders.filter(o => o.delivered).forEach(element => { %>
+          <li style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+            <p><strong>Client Name:</strong> <%= element.clientName %></p>
+            <p><strong>Date:</strong> <%= element.date ? new Date(element.date).toLocaleString() : "N/A" %></p>
+            <button class="btn btn-info btn-sm" onclick="window.location.href='/restaurant/<%= restaurant._id %>/order/<%= element._id %>'">
+              <i class="fa-solid fa-eye"></i> View
+            </button>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+    
+<!-- Botão para mostrar/esconder gráficos -->
+<div class="mb-3">
+  <button id="toggleChartsBtn" class="btn btn-primary">Show Grafics</button>
+</div>
+
+<!-- Container dos gráficos, inicialmente escondido -->
+<div id="chartsSection" style="display: none;">
+  <div style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+    <!-- Gráfico: Orders over time -->
+    <div style="text-align: center;">
+      <h5>Orders over time</h5>
+      <canvas id="ordersChart" width="300" height="300" style="max-width:300px; max-height:300px;"></canvas>
+      <div class="text-center mt-2">Orders</div>
+    </div>
+
+    <!-- Gráfico: Most requested dishes -->
+    <div style="text-align: center;">
+      <h5>The most requested dishes</h5>
+      <canvas id="dishesChart" width="300" height="300" style="max-width:300px; max-height:300px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('toggleChartsBtn');
+  const chartsSection = document.getElementById('chartsSection');
+
+  toggleBtn.addEventListener('click', () => {
+    if (chartsSection.style.display === 'none') {
+      chartsSection.style.display = 'flex';
+      toggleBtn.textContent = 'Hide Grafics';
+    } else {
+      chartsSection.style.display = 'none';
+      toggleBtn.textContent = 'Show Grafics';
+    }
+  });
+
+  
+</script>
+
+
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const ordersByDate = <%- JSON.stringify(ordersByDate) %>;
+      const dishCount = <%- JSON.stringify(dishCount) %>;
+
+      new Chart(document.getElementById('ordersChart'), {
+        type: 'bar',
+        data: {
+          labels: Object.keys(ordersByDate),
+          datasets: [{
+            label: 'Pedidos',
+            data: Object.values(ordersByDate),
+            backgroundColor: [
+              'orange', 'blue', 'green', 'red', 'purple', 'yellow', 'pink', 'cyan'
+            ]
+          }]
+        },
+        options: {
+          responsive: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('dishesChart'), {
+        type: 'pie',
+        data: {
+          labels: Object.keys(dishCount),
+          datasets: [{
+            label: 'Quantidade',
+            data: Object.values(dishCount),
+            backgroundColor: [
+              'orange', 'blue', 'green', 'red', 'purple', 'yellow', 'pink', 'cyan'
+            ]
+          }]
+        },
+        options: {
+          responsive: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    </script>
+
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

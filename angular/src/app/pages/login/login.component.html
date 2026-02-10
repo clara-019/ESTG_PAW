@@ -1,0 +1,18 @@
+<div class="login-container">
+  <div class="card login-card">
+    <h2 class="mb-4 text-center">Log in</h2>
+    <form (ngSubmit)="logIn()">
+      <div class="mb-3">
+        <label for="userName" class="form-label">Email</label>
+        <input type="email" name="email" [(ngModel)]="email" id="userName" class="form-control" placeholder="Email" required>
+      </div>
+      <div class="mb-3">
+        <label for="pwd" class="form-label">Password</label>
+        <input type="password" name="password" [(ngModel)]="password" id="pwd" class="form-control" placeholder="Password" required>
+      </div>
+      <div class="d-flex gap-2 justify-content-center">
+        <button type="submit" class="btn btn-primary px-4">Login</button>
+      </div>
+    </form>
+  </div>
+</div>

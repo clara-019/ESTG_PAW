@@ -1,0 +1,9 @@
+/* Exemplo para garantir sobreposição */
+.dropdown-menu.show {
+  display: block;
+  position: absolute;
+  right: 0;
+  left: auto;
+  top: 100%;
+  z-index: 2000;
+}

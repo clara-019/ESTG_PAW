@@ -1,0 +1,109 @@
+<div class="card p-4 shadow-sm mx-auto" style="max-width: 900px; margin-top: 100px;">
+  <div class="d-flex align-items-center mb-3">
+    <i class="fa-solid fa-user fa-2x text-primary me-3"></i>
+    <h2 class="mb-0">Welcome, {{ currentUser.name }} !</h2>
+  </div>
+  <hr>
+  <p>
+    <i class="fa-solid fa-user me-2 text-primary"></i>
+    <strong>Name:</strong>
+    <span> {{ currentUser.name }}</span>
+  </p>
+  <p>
+    <i class="fa-solid fa-envelope me-2 text-info"></i>
+    <strong>Email:</strong>
+    <span> {{ currentUser.email }}</span>
+  </p>
+  <p>
+    <i class="fa-solid fa-phone me-2 text-success"></i>
+    <strong>Contact:</strong>
+    <span> {{ currentUser.contact }}</span>
+  </p>
+  <p>
+    <i class="fa-solid fa-location-dot me-2 text-danger"></i>
+    <strong>Address:</strong>
+    <span> {{ currentUser.address }}</span>
+  </p>
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-primary" (click)="edit()">
+      <i class="fa-solid fa-pen me-2"></i>Edit Profile
+    </button>
+  </div>
+
+  <div *ngIf="showEdit" class="mt-4">
+    <hr>
+    <h4 class="mb-3"><i class="fa-solid fa-user-pen me-2"></i>Edit Profile</h4>
+    <div class="mb-3">
+      <label for="name" class="form-label">Name:</label>
+      <input type="text" id="name" [(ngModel)]="editUser.name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email:</label>
+      <input type="email" id="email" [(ngModel)]="editUser.email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="contact" class="form-label">Contact:</label>
+      <input type="text" id="contact" [(ngModel)]="editUser.contact" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="address" class="form-label">Address:</label>
+      <input type="text" id="address" [(ngModel)]="editUser.address" class="form-control" required>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-secondary" (click)="cancel()">
+        <i class="fa-solid fa-xmark me-1"></i>Cancel
+      </button>
+      <button class="btn btn-primary" (click)="confirm()">
+        <i class="fa-solid fa-check me-1"></i>Confirm
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="card p-4 shadow-sm mx-auto mt-5" style="max-width: 900px;">
+  <h3 class="mb-3">
+    <i class="fa-solid fa-clock-rotate-left me-2"></i>Order History
+  </h3>
+
+  <div *ngIf="orders.length === 0" class="alert alert-info">
+    No orders yet.
+  </div>
+
+  <div *ngIf="orders.length > 0">
+    <h5 class="mt-4 mb-2 text-success">
+      <i class="fa-solid fa-check-circle me-1"></i>Delivered Orders
+    </h5>
+    <div *ngFor="let order of deliveredOrders" class="card mb-3 p-3">
+      <div>
+        <strong>Date:</strong> {{ order.date | date:'short' }}<br>
+        <strong>Total:</strong> {{ order.totalPrice | currency:'EUR':'symbol' }}
+      </div>
+      <ul class="mb-2">
+        <li *ngFor="let dish of order.dishes">
+          {{ dish.name }} ({{ dish.doseType }}) x{{ dish.quantity }} - {{ dish.price | currency:'EUR':'symbol' }}
+        </li>
+      </ul>
+      <button class="btn btn-outline-primary btn-sm" (click)="orderAgain(order)">
+        <i class="fa-solid fa-rotate-right me-1"></i>Order Again
+      </button>
+    </div>
+
+    <h5 class="mt-4 mb-2 text-warning">
+      <i class="fa-solid fa-truck me-1"></i>Not Delivered
+    </h5>
+    <div *ngFor="let order of notDeliveredOrders" class="card mb-3 p-3 border-warning">
+      <div>
+        <strong>Date:</strong> {{ order.date | date:'short' }}<br>
+        <strong>Total:</strong> {{ order.totalPrice | currency:'EUR':'symbol' }}
+      </div>
+      <ul class="mb-2">
+        <li *ngFor="let dish of order.dishes">
+          {{ dish.name }} ({{ dish.doseType }}) x{{ dish.quantity }} - {{ dish.price | currency:'EUR':'symbol' }}
+        </li>
+      </ul>
+      <button class="btn btn-outline-primary btn-sm" (click)="orderAgain(order)">
+        <i class="fa-solid fa-rotate-right me-1"></i>Order Again
+      </button>
+    </div>
+  </div>
+</div>

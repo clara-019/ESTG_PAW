@@ -1,0 +1,38 @@
+<div class="container d-flex flex-column justify-content-center align-items-center"
+  style="height: 100vh; padding-top: 80px;">
+  <h1 class="mb-4 text-center text-primary">Where do you whant your delivery?</h1>
+  <div class="container text-center">
+    <button class="btn btn-outline-primary" (click)="openLocationModal()">Insert your location</button>
+  </div>
+</div>
+
+<div class="location-modal" *ngIf="showModal">
+  <div class="modal-content">
+    <button class="close-btn" (click)="closeLocationModal()">×</button>
+    <h3 class="mb-3">Where are we doing the delivery?</h3>
+
+    <input [(ngModel)]="searchQuery" (input)="onSearchChange()" class="form-control mb-2"
+      placeholder="Write your address" />
+
+    <ul class="suggestions" *ngIf="suggestions.length > 0">
+      <li *ngFor="let suggestion of suggestions" (click)="selectSuggestion(suggestion)">
+        {{ suggestion.display_name }}
+      </li>
+    </ul>
+
+    <button class="btn btn-outline-success mt-3" (click)="useCurrentLocation()">Use current location!</button>
+  </div>
+</div>
+<app-top-restaurants (viewDetails)="goToRestaurant($event)"></app-top-restaurants>
+<app-top-dishes (viewDetails)="viewDetails($event)" (addToCart)="openAddToCart($event)"></app-top-dishes>
+
+<div *ngIf="showDishDetails" class="modal-backdrop-custom">
+  <div class="modal-dialog-custom">
+    <app-dish-details [dish]="selectedDish" (addToCart)="openAddToCart($event)" (close)="closeDishDetails()">
+    </app-dish-details>
+  </div>
+</div>
+
+<app-add-to-cart *ngIf="selectedDishForCart" [dish]="selectedDishForCart" (close)="selectedDishForCart = null"
+  (add)="addToCart($event)">
+</app-add-to-cart>

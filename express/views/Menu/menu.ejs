@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include ('../partials/head', { title: `Menu - ${menu.name}` }) %>
+
+  <body>
+    <div class="container mt-5">
+      <h2 class="text-center mb-4">Menu - <%= menu.name %></h2>
+
+      <div class="d-flex justify-content-center gap-3 mb-4">
+        <a
+          href="/restaurant/<%=menu.restaurantId%>"
+          class="btn btn-outline-primary"
+        >
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+        <a
+          href="/restaurant/<%=menu.restaurantId%>/editMenu/<%=menu._id%>"
+          class="btn btn-outline-primary"
+        >
+          <i class="fa-solid fa-pen-to-square"></i> Edit
+        </a>
+        <button
+          onclick="confirmRemove('/restaurant/<%=menu.restaurantId%>/removeMenu/<%=menu._id%>')"
+          class="btn btn-outline-primary"
+        >
+          <i class="fa-solid fa-trash"></i> Remove
+      </button>
+      </div>
+
+      <h4 class="mb-3">Dishes:</h4>
+
+      <% if (dishes.length === 0) { %>
+      <p>No dishes in this menu yet.</p>
+      <% } else { %>
+      <div class="dish-grid">
+        <% dishes.forEach((dish) => { %>
+        <div class="dish-card">
+          <h5><%= dish.name %></h5>
+          <p><strong>Individual:</strong> <%= dish.prices.individual %>€</p>
+          <p>
+            <strong>Half Dose:</strong> <%= dish.prices.halfDose ?? 'N/A' %>€
+          </p>
+          <p><strong>One Dose:</strong> <%= dish.prices.oneDose ?? 'N/A' %>€</p>
+
+          <div class="dish-actions">
+            <a
+              href="/restaurant/<%=menu.restaurantId%>/menu/<%=menu._id%>/editDish/<%=dish._id%>"
+              class="btn btn-sm btn-outline-primary"
+              title="Edit"
+            >
+              <i class="fa-solid fa-pen-to-square"></i>
+            </a>
+            <button
+              onclick="confirmRemove('/restaurant/<%=menu.restaurantId%>/menu/<%=menu._id%>/removeDish/<%=dish._id%>')"
+              class="btn btn-sm btn-outline-primary"
+              title="Remove"
+            >
+              <i class="fa-solid fa-trash"></i>
+            </button>
+            <a
+              href="/restaurant/<%=menu.restaurantId%>/menu/<%=menu._id%>/dish/<%=dish._id%>"
+              class="btn btn-sm btn-outline-primary"
+              title="View"
+            >
+              <i class="fa-solid fa-eye"></i>
+            </a>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <% } %>
+
+      <div class="mt-4">
+        <a
+          href="/restaurant/<%=menu.restaurantId%>/menu/<%=menu._id%>/createDish"
+          class="btn btn-primary"
+        >
+          <i class="fa-solid fa-plus"></i> Create Dish
+        </a>
+      </div>
+    </div>
+
+    <%- include ('../partials/scripts') %>
+  </body>
+</html>

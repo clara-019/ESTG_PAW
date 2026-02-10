@@ -1,0 +1,126 @@
+<div class="container mt-5 pt-5">
+    <div class="row">
+        <div class="col-lg-3 col-md-4">
+            <div class="search-sidebar card shadow-sm p-4 mb-4">
+                <h5 class="mb-3">Filtros</h5>
+                <div class="mb-3">
+                    <label for="order" class="form-label">Order By:</label>
+                    <select id="order" class="form-select" [(ngModel)]="selectedOrderBy" (change)="searchDishes()">
+                        <option *ngFor="let option of orderByOptions" [value]="option">
+                            {{ option }}
+                        </option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="doseType" class="form-label">Dose type:</label>
+                    <select id="doseType" class="form-select" [(ngModel)]="selectedDoseType" (change)="searchDishes()">
+                        <option *ngFor="let option of doseTypeOptions" [value]="option">
+                            {{ option }}
+                        </option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Categorias:</label>
+                    <div *ngFor="let category of categories">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" [value]="category"
+                                (change)="onCategoryChange(category)">
+                            <label class="form-check-label">
+                                {{ category }}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="priceRange" class="form-label">Price: </label><br>
+                    <label>
+                        Min:
+                        <input type="range" class="form-range" [(ngModel)]="selectedMinPrice" [min]="minPrice"
+                            [max]="maxPrice" [step]="1">
+                        <span class="ms-2">{{ selectedMinPrice }} €</span>
+                    </label>
+                    <br>
+                    <label>
+                        Max:
+                        <input type="range" class="form-range" [(ngModel)]="selectedMaxPrice" [min]="minPrice"
+                            [max]="maxPrice" [step]="1">
+                        <span class="ms-2">{{ selectedMaxPrice }} €</span>
+                    </label>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Restaurants:</label>
+                    <div *ngFor="let restaurant of restaurants">
+                        <div class="form-check d-flex align-items-center">
+                            <input class="form-check-input me-2" type="checkbox" [value]="restaurant._id"
+                                (change)="onRestaurantChange(restaurant._id)">
+                            <label class="form-check-label flex-grow-1">
+                                {{ restaurant.name }}
+                            </label>
+                            <button type="button" class="btn btn-outline-primary btn-sm ms-2"
+                                (click)="goToRestaurant(restaurant._id)">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-7">
+            <mat-paginator [length]="filteredDishes.length" [pageSize]="pageSize" [pageIndex]="pageIndex"
+                [pageSizeOptions]="[6, 12, 24]" (page)="onPageChange($event)">
+            </mat-paginator>
+            <p *ngIf="dishes.length === 0">No dishes yet.</p>
+            <div class="row g-2">
+                <div *ngFor="let dish of paginatedDishes" class="col-12 col-md-4">
+                    <div class="card shadow-sm mb-2 p-0 h-100 d-flex flex-column align-items-stretch">
+                        <img class="img-fluid rounded-top dish-card-img" [src]="getImageUrl(dish.image)"
+                            alt="{{ dish.name }}">
+                        <div class="flex-grow-1 p-3 d-flex flex-column justify-content-between">
+                            <div>
+                                <h4 class="mb-1 dish-card-title">{{ dish.name }}</h4>
+                                <span class="badge bg-secondary dish-card-category">
+                                    {{ dish.category }}
+                                </span>
+                                <div class="dish-card-prices-title">Prices: </div>
+                                <ul class="dish-card-prices-list">
+                                    <li>
+                                        <strong>Individual:</strong> {{ dish.prices.individual }} €
+                                    </li>
+                                    <li *ngIf="dish.prices.halfDose !== undefined && dish.prices.halfDose !== null">
+                                        <strong>Half Dose:</strong> {{ dish.prices.halfDose }} €
+                                    </li>
+                                    <li *ngIf="dish.prices.oneDose !== undefined && dish.prices.oneDose !== null">
+                                        <strong>One Dose:</strong> {{ dish.prices.oneDose }} €
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="dish-card-buttons">
+                                <button class="btn btn-primary btn-sm" (click)="openAddToCart(dish)">
+                                    <i class="fa-solid fa-cart-plus me-1"></i>
+                                </button>
+                                <button class="btn btn-secondary btn-sm" (click)="viewDetails(dish)">
+                                    <i class="fa-solid fa-eye me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div *ngIf="showDishDetails" class="modal-backdrop-custom">
+            <div class="modal-dialog-custom">
+                <app-dish-details [dish]="selectedDish" (addToCart)="openAddToCart($event)"
+                    (close)="closeDishDetails()">
+                </app-dish-details>
+            </div>
+        </div>
+
+        <app-add-to-cart *ngIf="selectedDishForCart" [dish]="selectedDishForCart" (close)="selectedDishForCart = null"
+            (add)="addToCart($event)">
+        </app-add-to-cart>
+    </div>
+</div>

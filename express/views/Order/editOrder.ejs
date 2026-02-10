@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('../partials/head', { title: "Edit Order" }) %>
+
+<body>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">
+      <i class="fa-solid fa-pen-to-square"></i> Edit Order
+    </h2>
+
+    <form method="POST" action="/restaurant/<%=restId%>/updateOrder/<%=order._id%>">
+      <div class="card p-4 shadow-sm mb-4">
+        <h4><i class="fa-solid fa-user me-2 text-primary"></i> Client Information</h4>
+        <div class="mb-3">
+          <label class="form-label">Name:</label>
+          <input type="text" class="form-control" name="clientName" value="<%=order.clientName%>" placeholder="Name here">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone number:</label>
+          <input type="text" class="form-control" name="clientContact" value="<%=order.clientContact%>" pattern="\d{9}" placeholder="Phone number here" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Taxpayer ID:</label>
+          <input type="text" class="form-control" name="clientTaxId" value="<%=order.clientTaxId%>" pattern="\d{9}" placeholder="Taxpayer here">
+        </div>
+      </div>
+
+      <% menus.forEach(menu => { %>
+        <div class="card p-3 mb-3 shadow-sm">
+          <h5 class="mb-3"><i class="fa-solid fa-utensils text-success me-2"></i><%= menu.name %></h5>
+
+          <% dishes.forEach((dish, i) => { %>
+            <% if (dish.menuId.equals(menu._id)) { 
+              const isSelected = order.dishes.some(d => d.dishId.toString() === dish._id.toString());
+              const selectedDish = order.dishes.find(d => d.dishId.toString() === dish._id.toString());
+            %>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" name="dishes[<%= i %>][dishId]" value="<%= dish._id %>" <%= isSelected ? "checked" : "" %>>
+                <label class="form-check-label fw-bold">
+                  <%= dish.name %>
+                </label>
+              </div>
+
+              <select name="dishes[<%= i %>][doseType]" class="form-select mb-3" style="max-width: 300px;">
+                <option value="individual" <%= selectedDish?.doseType === "individual" ? "selected" : "" %>>
+                  Individual - <%= dish.prices.individual %>€
+                </option>
+                <% if (dish.prices.halfDose !== null) { %>
+                  <option value="halfDose" <%= selectedDish?.doseType === "halfDose" ? "selected" : "" %>>
+                    Meia Dose - <%= dish.prices.halfDose %>€
+                  </option>
+                <% } %>
+                <% if (dish.prices.oneDose !== null) { %>
+                  <option value="oneDose" <%= selectedDish?.doseType === "oneDose" ? "selected" : "" %>>
+                    Uma Dose - <%= dish.prices.oneDose %>€
+                  </option>
+                <% } %>
+              </select>
+
+              <input type="text" pattern="^[1-9][0-9]*$" name="dishes[<%= i %>][quantity]"
+                    placeholder="quantity" value = "<%= isSelected ?selectedDish.quantity : 1 %>" required>
+            <% } %>
+          <% }) %>
+        </div>
+      <% }) %>
+
+      <div class="d-flex justify-content-between mt-4">
+        <% if (userType === "adminRestaurant") { %>
+          <button type="button" onclick="window.location.href='/restaurant/<%=restId%>'" class="btn btn-outline-primary">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+        <% } else { %>
+          <button type="button" onclick="window.location.href='/'" class="btn btn-outline-primary">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+        <% } %>
+        
+        <button type="submit" class="btn btn-success">
+          <i class="fa-solid fa-check"></i> Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <%- include('../partials/scripts') %>
+</body>
+
+</html>

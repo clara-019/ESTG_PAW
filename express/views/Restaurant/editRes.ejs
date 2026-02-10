@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('../partials/head') %>
+
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4 text-center">Edit Restaurant</h2>
+
+    <form method="POST" action="/restaurant/updateRest/<%= restaurant._id %>" class="bg-white p-4 rounded shadow-sm">
+      <div class="mb-3 input-group">
+        <span class="input-group-text"><i class="bi bi-shop"></i></span>
+        <input type="text" class="form-control" name="name" value="<%= restaurant.name %>" placeholder="Name here" required>
+      </div>
+
+      <div class="mb-3 input-group">
+        <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+        <input type="email" class="form-control" name="email" value="<%= restaurant.email %>" placeholder="Email here">
+      </div>
+
+      <div class="mb-3 input-group">
+        <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+        <input type="text" class="form-control" name="contact" value="<%= restaurant.contact %>" pattern="\d{9}" placeholder="Phone number here" required>
+      </div>
+
+      <div class="mb-3 input-group">
+        <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+        <input type="text" class="form-control" name="address" value="<%= restaurant.address %>" placeholder="Address here" required>
+      </div>
+
+      <div class="mb-3 input-group">
+        <span class="input-group-text"><i class="bi bi-tags-fill"></i></span>
+        <input type="text" class="form-control" name="category" value="<%= restaurant.category %>" placeholder="Category here" required>
+      </div>
+
+      <div class="mb-3 input-group">
+        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+        <input type="text" class="form-control" name="description" value="<%= restaurant.description %>" placeholder="Description here" required>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <a href="javascript:history.back()" class="btn btn-secondary">
+          <i class="fa-solid fa-xmark me-1"></i> Cancel
+        </a>
+        <button type="submit" class="btn btn-success">
+          <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
+        </button>
+      </div>
+      
+    </form>
+  </div>
+
+  <%- include('../partials/scripts') %>
+</body>
+
+</html>

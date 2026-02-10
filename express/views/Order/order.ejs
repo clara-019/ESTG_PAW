@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { title: `${order.clientName} - Order` }) %>
+
+  <body>
+    <div class="container mt-5">
+      <h2 class="text-center mb-4">
+        <i class="fa-solid fa-receipt me-2"></i> Order Details
+      </h2>
+
+      <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-3">
+          <i class="fa-solid fa-user text-primary me-2"></i>Client Info
+        </h5>
+        <p><strong>Name:</strong>
+          <%= order.clientName %>
+        </p>
+        <p><strong>Phone:</strong>
+          <%= order.clientContact %>
+        </p>
+        <p><strong>Tax ID:</strong>
+          <%= order.clientTaxId ? order.clientTaxId : "No tax id inserted"%>
+        </p>
+        <p><strong>Date:</strong>
+          <%= order.date.toLocaleString ? order.date.toLocaleString() : order.date %>
+        </p>
+        <p><strong>Delivered:</strong>
+          <%= order.delivered ? "Yes" : "No" %>
+        </p>
+        <p><strong>Paid:</strong>
+          <%= order.paid ? "Yes" : "No" %>
+        </p>
+        <% if (!order.paid) { %>
+          <form method="post" action="/restaurant/<%= order.restaurantId %>/order/<%= order._id %>/setAsPaid"
+            class="d-inline">
+            <button type="submit" class="btn btn-success btn-sm mb-2">
+              <i class="fa-solid fa-euro-sign"></i> Mark as Paid
+            </button>
+          </form>
+          <% } %>
+      </div>
+
+      <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-3">
+          <i class="fa-solid fa-utensils text-success me-2"></i>Dishes
+        </h5>
+        <% order.dishes.forEach(dish=> { %>
+          <div class="mb-3">
+            <p><strong>Name:</strong>
+              <%= dish.name %>
+            </p>
+            <p><strong>Price:</strong>
+              <%= dish.price %>€
+            </p>
+            <p><strong>Quantity:</strong>
+              <%= dish.quantity %>
+            </p>
+          </div>
+          <% }) %>
+      </div>
+
+      <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-3">
+          <i class="fa-solid fa-euro-sign text-success me-2"></i>Total: <%= order.totalPrice %>
+        </h5>
+      </div>
+
+      <div>
+        <button onclick="window.location.href='/restaurant/<%= order.restaurantId %>'"
+          class="btn btn-outline-primary mb-3">
+          <i class="fa-solid fa-arrow-left"></i> Back to Restaurant
+        </button>
+        <button onclick="window.location.href='/restaurant/<%= restId %>/orders'" class="btn btn-outline-primary mb-3">
+          <i class="fa-solid fa-arrow-left"></i> Back to the filters
+        </button>
+        <% if (!order.delivered && !order.paid) { %>
+          <button class="btn btn-outline-primary mb-3"
+            onclick="confirmRemove('/restaurant/<%= order.restaurantId %>/removeOrder/<%=order._id%>')">
+            <i class="fa-solid fa-trash me-1"></i> Cancelar
+          </button>
+          <button class="btn btn-outline-primary mb-3"
+            onclick="window.location.href='/restaurant/<%= order.restaurantId %>/editOrder/<%=order._id%>'">
+            <i class="fa-solid fa-pen me-1"></i> Edit
+          </button>
+          <% } %>
+            <%if (!order.delivered) { %>
+              <button class="btn btn-outline-primary mb-3"
+                onclick="window.location.href='/restaurant/<%= order.restaurantId %>/deliveredOrder/<%=order._id%>'">
+                <i class="fa-solid fa-truck"></i> Mark as Delivered
+              </button>
+              <% } %>
+      </div>
+    </div>
+    <%- include('../partials/scripts') %>
+  </body>
+
+</html>

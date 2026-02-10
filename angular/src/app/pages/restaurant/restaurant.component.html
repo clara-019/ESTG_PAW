@@ -1,0 +1,95 @@
+<div *ngIf="restaurant; else errorBlock" class="card p-4 shadow-sm mx-auto"
+  style="max-width: 900px; margin-top: 100px;">
+  <div class="d-flex align-items-center mb-3">
+    <i class="fa-solid fa-store fa-2x text-primary me-3"></i>
+    <h2 class="mb-0">{{ restaurant.name }}</h2>
+  </div>
+  <hr>
+  <p><i class="fa-solid fa-align-left me-2 text-secondary"></i><strong>Description:</strong> {{ restaurant.description
+    }}</p>
+  <p>
+    <i class="fa-solid fa-location-dot me-2 text-danger"></i>
+    <strong>Address:</strong> {{ restaurant.address }}
+    <button class="btn btn-sm btn-outline-secondary ms-2" (click)="copyAddress()">
+      <i class="fa-solid fa-copy"></i>
+    </button>
+  </p>
+  <p>
+    <i class="fa-solid fa-phone me-2 text-success"></i>
+    <strong>Contact:</strong>
+    <a> {{ restaurant.contact }}</a>
+  </p>
+  <p>
+    <i class="fa-solid fa-envelope me-2 text-info"></i>
+    <strong>Email:</strong>
+    <a> {{ restaurant.email }}</a>
+  </p>
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-outline-primary" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left me-2"></i>Voltar
+    </button>
+  </div>
+  <div *ngIf="copied" class="alert alert-success mt-3 py-2 px-3" style="font-size: 0.95rem;">
+    Endereço copiado!
+  </div>
+
+  <!-- Menus e Dishes -->
+  <div *ngFor="let menu of menus" class="mt-5">
+    <h4 class="mb-3"><i class="fa-solid fa-utensils me-2"></i>{{ menu.name }}</h4>
+    <div *ngIf="getDishesForMenu(menu._id).length > 0; else noDishesBlock">
+      <div class="row g-2">
+        <div class="col-12 col-md-4" *ngFor="let dish of getDishesForMenu(menu._id)">
+          <div class="card shadow-sm mb-2 p-0 h-100 d-flex flex-column align-items-stretch">
+            <img class="img-fluid rounded-top dish-card-img" [src]="'http://localhost:3000/dishImages/' + dish.image"
+              alt="{{ dish.name }}">
+            <div class="flex-grow-1 p-3 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="mb-1 dish-card-title">{{ dish.name }}</h4>
+                <span class="badge bg-secondary dish-card-category">
+                  {{ dish.category }}
+                </span>
+                <div class="dish-card-prices-title">Prices: </div>
+                <ul class="dish-card-prices-list">
+                  <li>
+                    <strong>Individual:</strong> {{ dish.prices.individual }} €
+                  </li>
+                  <li *ngIf="dish.prices.halfDose !== undefined && dish.prices.halfDose !== null">
+                    <strong>Half Dose:</strong> {{ dish.prices.halfDose }} €
+                  </li>
+                  <li *ngIf="dish.prices.oneDose !== undefined && dish.prices.oneDose !== null">
+                    <strong>One Dose:</strong> {{ dish.prices.oneDose }} €
+                  </li>
+                </ul>
+              </div>
+              <div class="dish-card-buttons">
+                <button class="btn btn-primary btn-sm" (click)="openAddToCart(dish)">
+                  <i class="fa-solid fa-cart-plus me-1"></i>
+                </button>
+                <button class="btn btn-secondary btn-sm" (click)="viewDetails(dish)">
+                  <i class="fa-solid fa-eye me-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noDishesBlock>
+      <div class="text-muted">No dishes in this menu.</div>
+    </ng-template>
+  </div>
+</div>
+<ng-template #errorBlock>
+  <div class="alert alert-danger mt-4">{{ error }}</div>
+</ng-template>
+
+<div *ngIf="showDishDetails" class="modal-backdrop-custom">
+  <div class="modal-dialog-custom">
+    <app-dish-details [dish]="selectedDish" (addToCart)="addToCart($event)"
+      (close)="closeDishDetails()"></app-dish-details>
+  </div>
+</div>
+
+<app-add-to-cart *ngIf="selectedDishForCart" [dish]="selectedDishForCart" (close)="selectedDishForCart = null"
+  (add)="addToCart($event)">
+</app-add-to-cart>

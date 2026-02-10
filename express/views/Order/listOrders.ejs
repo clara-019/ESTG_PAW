@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <div class="container mt-5">
+    <a href="<%= isWorker ? '/worker' : '/restaurant/' + restId %>" class="btn btn-secondary mb-3">
+      Back
+    </a>
+    <h2 class="text-center mb-4">Orders</h2>
+
+    <!-- Filtros -->
+    <form method="get" class="mb-4">
+      <div class="row g-2 align-items-end">
+        <div class="col-auto">
+          <label for="delivered" class="form-label mb-0">Status:</label>
+          <select name="delivered" id="delivered" class="form-select">
+            <option value="" <%= !selectedDelivered ? "selected" : "" %>>All</option>
+            <option value="true" <%= selectedDelivered === "true" ? "selected" : "" %>>Delivered</option>
+            <option value="false" <%= selectedDelivered === "false" ? "selected" : "" %>>Not Delivered</option>
+          </select>
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Tabela de Orders -->
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (orders.length === 0) { %>
+            <tr>
+              <td colspan="3" class="text-center">No orders found.</td>
+            </tr>
+          <% } else { %>
+            <% orders.forEach(function(order) { %>
+              <tr>
+                <td><%= order.clientName %></td>
+                <td>
+                  <%= order.delivered ? "Delivered" : "Not Delivered" %>
+                </td>
+                <td>
+                  <a href="/restaurant/<%= restId %>/order/<%= order._id %>" class="btn btn-primary">See</a>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

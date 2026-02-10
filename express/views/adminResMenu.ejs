@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head') %>
+
+  <body>
+    <header>
+      <%- include('partials/nav') %>
+    </header>
+
+    <div class="container mt-4">
+      <h2 class="mb-3"><i class="fa-solid fa-user-gear me-2"></i>Admin Info</h2>
+      <p><strong>Name:</strong>
+        <%= adminRes.name %>
+      </p>
+      <p><strong>Email:</strong>
+        <%= adminRes.email %>
+      </p>
+      <p><strong>Contact:</strong>
+        <%= adminRes.contact %>
+      </p>
+      <p><strong>Address:</strong>
+        <%= adminRes.address %>
+      </p>
+      <button class="btn btn-primary mb-4" onclick="window.location.href='/user/editPassword'">
+        <i class="fa-solid fa-pen"></i> Change password
+      </button>
+      <button class="btn btn-primary mb-4" onclick="window.location.href='/user/edit/<%=adminRes._id%>'">
+        <i class="fa-solid fa-pen"></i> Edit
+      </button>
+
+      <hr>
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0"><strong>Restaurants</strong></h5>
+        <button class="btn btn-success" onclick="window.location.href='/restaurant/createRest'">
+          <i class="fa-solid fa-plus"></i> Create Restaurant
+        </button>
+      </div>
+
+      <ul class="list-group">
+        <% restaurants.forEach((element)=> { %>
+          <li class="list-group-item mb-2 shadow-sm">
+            <p><strong>Name:</strong>
+              <%= element.name %>
+            </p>
+            <p><strong>Email:</strong>
+              <%= element.email %>
+            </p>
+            <p><strong>Category:</strong>
+              <%= element.category %>
+            </p>
+            <button class="btn btn-danger btn-sm me-2"
+              onclick="confirmRemove('/restaurant/removeRest/<%=element._id%>')">
+              <i class="fa-solid fa-trash"></i> Remove
+            </button>
+            <button class="btn btn-warning btn-sm me-2"
+              onclick="window.location.href='/restaurant/editRest/<%=element._id%>'">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+            <% if (element.validated){ %>
+              <button class="btn btn-info btn-sm" onclick="window.location.href='/restaurant/<%=element._id%>'">
+                <i class="fa-solid fa-eye"></i> View
+              </button>
+              <% } %>
+
+          </li>
+          <% }); %>
+      </ul>
+    </div>
+
+    <%- include('partials/scripts') %>
+  </body>
+
+</html>

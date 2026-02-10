@@ -1,0 +1,31 @@
+<div class="container py-4 mb-5">
+  <h4 class="mb-3 text-center">Top 3 Dishes ordered!</h4>
+  <div class="row g-3 justify-content-center">
+    <div *ngFor="let dish of topDishes" class="col-12 col-md-4">
+      <div class="card shadow-sm h-100">
+        <img class="img-fluid rounded-top" [src]="'http://localhost:3000/dishImages/' + dish.image" [alt]="dish.name" style="height: 180px; object-fit: cover;">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ dish.name }}</h5>
+          <span class="badge bg-secondary mb-2">{{ dish.category }}</span>
+          <div class="mb-2">
+            <strong>Individual:</strong> {{ dish.prices.individual }} €
+            <div *ngIf="dish.prices.halfDose !== undefined && dish.prices.halfDose !== null">
+              <strong>Half dose:</strong> {{ dish.prices.halfDose }} €
+            </div>
+            <div *ngIf="dish.prices.oneDose !== undefined && dish.prices.oneDose !== null">
+              <strong>One dose:</strong> {{ dish.prices.oneDose }} €
+            </div>
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-primary btn-sm" (click)="onAddToCart(dish)">
+              <i class="fa-solid fa-cart-plus me-1"></i>
+            </button>
+            <button class="btn btn-secondary btn-sm" (click)="onViewDetails(dish)">
+              <i class="fa-solid fa-eye me-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

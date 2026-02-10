@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Editar Categoria</h2>
+    <form action="/admin/categories/<%= category._id %>/edit" method="POST">
+      <div class="mb-3">
+        <label for="name" class="form-label">Category name</label>
+        <input type="text" class="form-control" id="name" name="name" value="<%= category.name %>" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="/admin/categories" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+  <%- include('../partials/scripts') %>
+</body>
+</html>

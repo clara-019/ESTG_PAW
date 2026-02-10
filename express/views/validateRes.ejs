@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('partials/head') %>
+  <body>
+    <header>
+      <%- include('partials/nav') %>
+    </header>
+
+    <div class="container my-5">
+      <h2 class="mb-4 text-center">Pending Restaurant Validations</h2>
+
+      <% if (restaurants.length === 0) { %>
+        <p class="text-center text-muted">No restaurants waiting for validation.</p>
+      <% } %>
+
+      <% admins.forEach((admin) => { %>
+        <div class="mb-5">
+          <h4 class="mb-3 text-primary">
+            <i class="fa-solid fa-user-shield me-2"></i>Admin: <%= admin.name %>
+          </h4>
+
+          <% let relatedRestaurants = restaurants.filter(r => r.adminId.toString() === admin._id.toString()); %>
+
+          <% if (relatedRestaurants.length === 0) { %>
+            <p class="text-muted">No restaurants from this admin pending validation.</p>
+          <% } else { %>
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+              <% relatedRestaurants.forEach((restaurant) => { %>
+                <div class="col">
+                  <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                      <h5 class="card-title"><%= restaurant.name %></h5>
+                      <p><strong>Email:</strong> <%= restaurant.email %></p>
+                      <p><strong>Contact:</strong> <%= restaurant.contact %></p>
+                      <p><strong>Address:</strong> <%= restaurant.address %></p>
+                      <p><strong>Category:</strong> <%= restaurant.category %></p>
+                      <p><strong>Description:</strong> <%= restaurant.description %></p>
+                      <button class="btn btn-success mt-2" onclick="window.location.href='/admin/validate/<%= restaurant._id %>'">
+                        <i class="fa-solid fa-check me-1"></i> Validate
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+      <% }); %>
+    </div>
+
+    <%- include('partials/scripts') %>
+  </body>
+</html>

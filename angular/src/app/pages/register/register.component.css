@@ -1,0 +1,17 @@
+/* register.component.css */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 3rem;
+}
+
+.register-card {
+  max-width: 420px;
+  width: 100%;
+  margin-top: 3rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.075);
+  padding: 2rem;
+  border-left: 5px solid #198754; /* verde Bootstrap */
+}

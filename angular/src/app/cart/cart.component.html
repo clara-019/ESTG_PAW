@@ -1,0 +1,64 @@
+<div class="dropdown-menu show p-3"
+  style="min-width: 320px; right: 0; left: auto; top: 100%; box-shadow: 0 2px 16px rgba(0,0,0,0.15);">
+  <h5 class="mb-3">Cart</h5>
+  <div *ngIf="cartItems.length > 0" class="alert alert-warning py-2 mb-3 text-center">
+    Time remaining to complete the purchase: <strong>{{ countdownDisplay }}</strong>
+  </div>
+  <ul class="list-group mb-3">
+    <li *ngFor="let item of cartItems; let i = index"
+      class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ item.dish.name }}</strong>
+        <div class="small text-muted">Dose type: {{ item.doseType }}</div>
+        <div class="small text-muted">Quantity: {{ item.quantity }}</div>
+        <div class="small text-muted">Item total: {{ item.getTotalPrice() | number:'1.2-2' }} €</div>
+      </div>
+      <button class="btn btn-sm btn-danger" (click)="removeItem(i)">
+        <i class="bi bi-x"></i>
+      </button>
+    </li>
+    <li *ngIf="cartItems.length === 0" class="list-group-item text-center text-muted">
+      The cart is empty.
+    </li>
+  </ul>
+  <div class="d-flex justify-content-between mb-2" *ngIf="cartItems.length > 0">
+    <span class="fw-bold">Cart total:</span>
+    <span class="fw-bold">{{ getCartTotal() | number:'1.2-2' }} €</span>
+  </div>
+
+
+
+  <div class="mb-3">
+    <label for="taxId" class="form-label fw-semibold">
+      <i class="bi bi-person-vcard me-1"></i> Tax ID
+    </label>
+    <input
+      type="number"
+      class="form-control"
+      id="taxId"
+      min="100000000"
+      max="999999999"
+      [(ngModel)]="taxId"
+      placeholder="Enter your 9-digit Tax ID"
+      [ngClass]="{'is-invalid': taxId && !isTaxIdValid, 'is-valid': taxId && isTaxIdValid}"
+      autocomplete="off"
+    />
+    <div *ngIf="taxId && !isTaxIdValid" class="invalid-feedback">
+      Tax ID must be exactly 9 digits.
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between">
+    <button class="btn btn-outline-danger" (click)="clearCart()" [disabled]="cartItems.length === 0">Clean cart</button>
+    <button class="btn btn-success"
+        (click)="checkout()"
+        [disabled]="cartItems.length === 0 || !hasLocation() || !isTaxIdValid">
+      Pay
+    </button>
+  </div>
+  <div *ngIf="!hasLocation()" class="alert alert-info py-2 mb-2 text-center">
+    Please set your delivery location before paying.
+  </div>
+  <button type="button" class="btn-close position-absolute top-0 end-0 mt-2 me-2" (click)="close.emit()"
+    aria-label="Close"></button>
+</div>

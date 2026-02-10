@@ -1,0 +1,59 @@
+<div *ngIf="dish" class="container py-3">
+  <div class="card shadow-sm p-4">
+    <div class="row align-items-center">
+      <div class="col-md-5 text-center mb-3 mb-md-0">
+        <img [src]="'http://localhost:3000/dishImages/' + dish.image"
+             alt="{{ dish.name }}"
+             class="img-fluid rounded shadow"
+             style="max-height: 320px; object-fit: cover;">
+      </div>
+      <div class="col-md-7">
+        <h2 class="mb-2">{{ dish.name }}</h2>
+        <span class="badge bg-secondary mb-3" style="font-size: 1rem; padding: 0.3em 0.7em;">
+          {{ dish.category }}
+        </span>
+
+        <h5 class="mt-3">Description</h5>
+        <p class="mb-3">{{ dish.description }}</p>
+
+        <h5 class="mt-3">Prices</h5>
+        <ul class="mb-3">
+          <li>
+            <strong>Individual:</strong> {{ dish.prices.individual }} €
+          </li>
+          <li *ngIf="dish.prices.halfDose !== undefined && dish.prices.halfDose !== null">
+            <strong>Half Dose:</strong> {{ dish.prices.halfDose }} €
+          </li>
+          <li *ngIf="dish.prices.oneDose !== undefined && dish.prices.oneDose !== null">
+            <strong>One Dose:</strong> {{ dish.prices.oneDose }} €
+          </li>
+        </ul>
+
+        <h5 class="mt-4">Nutritional Information</h5>
+        <ng-container *ngIf="dish.nutricionalInformation && dish.nutricionalInformation.calories; else noNutrition">
+          <ul>
+            <li><strong>Calories:</strong> {{ dish.nutricionalInformation.calories.value }} kcal</li>
+            <li><strong>Protein:</strong> {{ dish.nutricionalInformation.protein.value }} g</li>
+            <li><strong>Fat:</strong> {{ dish.nutricionalInformation.fat.value }} g</li>
+            <li><strong>Carbs:</strong> {{ dish.nutricionalInformation.carbs.value }} g</li>
+          </ul>
+        </ng-container>
+        <ng-template #noNutrition>
+          <p class="text-muted">No nutritional information available.</p>
+        </ng-template>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button class="btn btn-info" (click)="goToRestaurant()">
+            <i class="fa-solid fa-store me-2"></i>See Restaurant
+          </button>
+          <button class="btn btn-primary" (click)="addToCart.emit(dish)">
+            <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+          </button>
+          <button class="btn btn-secondary" (click)="close.emit()">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

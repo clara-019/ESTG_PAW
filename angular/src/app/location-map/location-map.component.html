@@ -1,0 +1,10 @@
+<div class="search-bar">
+  <input
+    type="text"
+    [(ngModel)]="searchQuery"
+    placeholder="Enter delivery address..."
+  />
+  <button (click)="searchLocation()">Search</button>
+</div>
+
+<div id="map" class="map-container"></div>

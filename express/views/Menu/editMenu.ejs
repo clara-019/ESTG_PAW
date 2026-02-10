@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include ('../partials/head', { title: 'Edit Menu' }) %>
+
+<body>
+  <div class="form-container">
+    <h2>Edit Menu</h2>
+    <form method="post" action="/restaurant/<%= menu.restaurantId %>/updateMenu/<%= menu._id %>">
+      <label>
+        Menu name:
+        <input type="text" value="<%= menu.name %>" name="name" placeholder="Menu name" required>
+      </label>
+
+      <div class="d-flex justify-content-end gap-2">
+        <a href="javascript:history.back()" class="btn btn-secondary">
+          <i class="fa-solid fa-xmark me-1"></i> Cancel
+        </a>
+        <button type="submit" class="btn btn-success">
+          <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
+        </button>
+      </div>      
+    </form>
+  </div>
+
+  <%- include ('../partials/scripts') %>
+</body>
+
+</html>

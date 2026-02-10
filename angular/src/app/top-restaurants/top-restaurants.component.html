@@ -1,0 +1,31 @@
+<div class="container pt-2  py-4">
+  <h4 class="text-center mb-4">Top 3 Restaurants with Most Orders</h4>
+  <div class="row g-4 justify-content-center">
+    <div *ngFor="let rest of topRestaurants" class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+      <div class="card shadow-sm h-100 w-100">
+        <img *ngIf="rest.image" class="card-img-top" [src]="'http://localhost:3000/restaurantImages/' + rest.image"
+          [alt]="rest.name" style="height: 180px; object-fit: cover;">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-primary">{{ rest.name }}</h5>
+          <div class="mb-2">
+            <strong>Category:</strong> {{ rest.category }}
+          </div>
+          <div class="mb-2">
+            <strong>Address:</strong> {{ rest.address }}
+          </div>
+          <div class="mb-2">
+            <strong>Email:</strong> {{ rest.email }}
+          </div>
+          <div class="mt-auto d-flex gap-2">
+            <button class="btn btn-secondary btn-sm" (click)="onViewDetails(rest)">
+              <i class="fa-solid fa-eye me-1"></i>
+            </button>
+          </div>
+          <div class="mt-2 text-end text-muted small">
+            <i class="fa-solid fa-fire"></i> {{ rest.count }} orders
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('../partials/head') %>
+
+  <body>
+    <div class="container mt-5">
+      <h2 class="text-center mb-4">
+        <i class="fa-solid fa-user"></i> User - <%= user.name %>
+      </h2>
+
+      <div class="card p-4 shadow-sm mb-4">
+        <div class="mb-3">
+          <span class="input-group-text">
+            <i class="fa-solid fa-id-badge me-2 text-secondary"></i>
+            <strong>Id:</strong>
+            <%= user._id %>
+          </span>
+        </div>
+        <div class="mb-3">
+          <span class="input-group-text">
+            <i class="fa-solid fa-user me-2 text-secondary"></i>
+            <strong>Name:</strong>
+            <%= user.name %>
+          </span>
+        </div>
+        <div class="mb-3">
+          <span class="input-group-text">
+            <i class="fa-solid fa-envelope me-2 text-secondary"></i>
+            <strong>Email:</strong>
+            <%= user.email %>
+          </span>
+        </div>
+        <div class="mb-3">
+          <span class="input-group-text">
+            <i class="fa-solid fa-phone me-2 text-secondary"></i>
+            <strong>Phone number:</strong>
+            <%= user.contact %>
+          </span>
+        </div>
+        <div class="mb-3">
+          <span class="input-group-text">
+            <i class="fa-solid fa-location-dot me-2 text-secondary"></i>
+            <strong>Address:</strong>
+            <%= user.address %>
+          </span>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button onclick="window.location.href='/'" class="btn btn-outline-primary">
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+      </div>
+    </div>
+
+    <%- include('../partials/scripts') %>
+  </body>
+
+</html>
